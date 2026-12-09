@@ -1,6 +1,6 @@
 {
   "name": "pi-edit-hashline",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Anchor-based read/edit protocol for Pi, with exact-match fallback and model-aware routing",
   "type": "module",
   "keywords": [

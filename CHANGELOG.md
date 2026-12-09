@@ -1,11 +1,17 @@
 # Changelog
 
-## [0.1.1] - 2026-12-09
+## [0.1.2] - 2026-12-09
 
 ### Changed
 
 - Comment-only sync with the shipped behavior: the `edit` schema is chosen per tier at registration (only `hashline` is dual-mode), `replace-recovery` L4 snapshots are plain line numbers with no hash, and the router comments now describe DeepSeek as `replace` rather than a recovery tier
 - Removed an unused internal constant
+
+## [0.1.1] - 2026-12-09
+
+### Note
+
+- Accidentally published with the 0.1.0 payload (a staged publish from an earlier attempt was released under this version), so it carries no changes. Use 0.1.2.
 
 ## [0.1.0] - 2026-12-09
 
