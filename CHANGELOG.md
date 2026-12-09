@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1] - 2026-12-09
+
+### Changed
+
+- Comment-only sync with the shipped behavior: the `edit` schema is chosen per tier at registration (only `hashline` is dual-mode), `replace-recovery` L4 snapshots are plain line numbers with no hash, and the router comments now describe DeepSeek as `replace` rather than a recovery tier
+- Removed an unused internal constant
+
 ## [0.1.0] - 2026-12-09
 
 First release. Anchor-based `read`/`edit` protocol for Pi, with deterministic recovery and per-model routing.
