@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.3] - 2026-12-09
+
+### Note
+
+- Republished the same comment-only changes: the 0.1.2 upload left the registry metadata without a downloadable tarball, so this version carries the payload instead.
+
 ## [0.1.2] - 2026-12-09
 
 ### Changed
