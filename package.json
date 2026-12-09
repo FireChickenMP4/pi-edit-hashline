@@ -4,13 +4,15 @@
   "description": "Anchor-based read/edit protocol for Pi, with exact-match fallback and model-aware routing",
   "type": "module",
   "keywords": [
+    "pi",
     "pi-package",
     "pi-extension",
     "edit",
     "hashline",
     "anchors",
     "agent",
-    "coding-agent"
+    "coding-agent",
+    "typescript"
   ],
   "license": "MIT",
   "author": "FireChickenMP4",
@@ -19,6 +21,9 @@
     "url": "git+https://github.com/FireChickenMP4/pi-edit-hashline.git"
   },
   "homepage": "https://github.com/FireChickenMP4/pi-edit-hashline#readme",
+  "bugs": {
+    "url": "https://github.com/FireChickenMP4/pi-edit-hashline/issues"
+  },
   "engines": {
     "node": ">=22.18"
   },

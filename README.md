@@ -4,7 +4,7 @@ Anchor-based `read`/`edit` protocol for the [Pi](https://github.com/earendil-wor
 
 Pi's built-in `edit` requires the model to reproduce `oldText` byte for byte. That format fails for models that cannot re-emit exact whitespace, and it costs output tokens to retype unchanged lines. This extension lets the model point at a line by the hash of its content instead, and adds a deterministic recovery chain for both input formats.
 
-> Status: **0.1.0**. Anchored kernel, L1/L3/L4 recovery, soft circuit breaker, and per-model routing are implemented and covered by 137 tests. A 72-run pilot on DeepSeek is included in [`docs/ab-report.md`](docs/ab-report.md); the short version is that DeepSeek routes to the plain `replace` tier, so installing this extension is a no-op for that model until you set `PI_EDIT_PROTOCOL` yourself.
+> Status: **0.1.3**. Anchored kernel, L1/L3/L4 recovery, soft circuit breaker, and per-model routing are implemented and covered by 137 tests. A 72-run pilot on DeepSeek is included in [`docs/ab-report.md`](docs/ab-report.md); the short version is that DeepSeek routes to the plain `replace` tier, so installing this extension is a no-op for that model until you set `PI_EDIT_PROTOCOL` yourself.
 
 ## Protocol switch
 
