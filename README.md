@@ -124,6 +124,14 @@ npm run pack:check
 
 The line hash is FNV-1a 32-bit over the line's UTF-8 bytes (a trailing `\r` is stripped first), rendered as the low 12 bits in three lowercase hex digits. Indentation and trailing spaces are significant.
 
+## Prior art and credits
+
+The baseline this builds on is [Pi](https://github.com/earendil-works/pi) by Earendil Works. The anchored edit idea comes from [oh-my-pi](https://github.com/can1357/oh-my-pi) (Stencil Labs), whose public ablation of edit formats over 16 models — the numbers reproduced in `docs/ab-report.md` — is why this project routes models instead of shipping one format for everybody. The implementation here is independent: FNV-1a hashing, the recovery chain, the circuit breaker, and the routing rules are written from scratch against Pi 1.8.0's extension API, and the hashes are not interchangeable with oh-my-pi's.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
 ## Benchmark
 
 `bench/` holds the harness used to pick the routing table: 27 tasks taken from real local commits (Go/Python/TypeScript), a two-way preflight (base must fail, target must pass), three isolated arms, and a report with paired McNemar tests plus bootstrap CIs.
