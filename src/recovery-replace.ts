@@ -9,7 +9,9 @@
  * - L3c 行级模糊：滑动窗口算标准化相似度，最高分 >= 0.85 且领先次优 >= 0.10 才应用，否则拒绝猜测。
  *
  * 每一级都要求**全文件唯一命中**；任何一级出现多候选、任何两条改动重叠、或三级全败，都进 L4：
- * 拒绝写盘，返回最接近位置前后 ±3 行的 `行号:hash|内容` 快照，让模型照抄当前内容重试。
+ * 拒绝写盘，返回最接近位置前后 ±3 行的**纯行号**快照（`  12 | 内容`），让模型照抄当前内容重试。
+ * 这一档刻意不带 `行号:hash|` 前缀：`replace-recovery` 是零锚点税档位（也是评测里的 B0 对照组），
+ * 一旦在报错里露出锚点格式，等于把 hashline 的输入税和格式约定偷偷塞回给模型。
  *
  * 写盘与 diff 复用 applier 的 buildEditedFile，BOM/CRLF/末尾换行还原与内置对齐。
  */
@@ -47,8 +49,6 @@ const LEVEL_LABELS: Record<RecoveryLevel, string> = {
   L3b: "L3b (trailing whitespace normalized)",
   L3c: "L3c (line fuzzy, similarity >= 0.85 with a >= 0.10 lead)",
 };
-
-const LEVEL_ORDER: readonly RecoveryLevel[] = ["L0", "L3a", "L3b", "L3c"];
 
 export interface RecoverTextEditsInput {
   /** 调用方传入的原始路径字符串，只用于 patch 头与报错 */

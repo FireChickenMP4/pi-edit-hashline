@@ -218,7 +218,9 @@ export function createHashlineEditDefinition(
       // 相对路径的基准与内置 edit 一致：调用期 cwd 优先，其次是注册时的 cwd。
       const baseCwd = ctx?.cwd ?? cwd;
       // 调用期重新路由：模型可能中途切换，白名单也可能变（单测就是这样切档的）。
-      // Schema 始终是双模超集，所以切档不会引发参数校验错误，只影响这一档接受哪些参数。
+      // 注意 Schema 是**注册期**按档位选定的（hashline 才是双模超集，其余两档只有 `{ path, edits }`），
+      // 所以这里的实时解析只决定"这一档接受哪些参数"：往窄档切时 `anchorEdits` 在这里被拒，
+      // 而向宽档切的那一刻模型手里还是窄 Schema——`model_select` 的档位防抖重注册就是这个窗口的补丁。
       const decision = resolveProtocolNow(ctx?.model?.id, options.getActiveTools);
 
       if (decision.protocol === "replace") {

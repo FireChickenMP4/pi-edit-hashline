@@ -7,7 +7,7 @@
  * 优先级（高到低）：
  * 1. 环境变量显式指定三档之一 -> 直接用，模型与只读检测都不参与；
  * 2. 只读白名单（白名单里没有 `edit`）-> `replace`，因为这一档根本用不上锚点；
- * 3. 模型 id 前缀 -> DeepSeek 走 `replace-recovery`（它做不好逐字节复述，但读锚点又会污染输出），
+ * 3. 模型 id 前缀 -> DeepSeek 走 `replace`（本地 72 run 实测：锚点负收益、恢复层零触发），
  *    其余已核过锚点能力的模型走 `hashline`；
  * 4. 其它情况 -> `replace`，宁可不注入也不赌一个没验证过的模型。
  *
@@ -51,11 +51,9 @@ export interface RouteDecision {
  * 版本/思考档后缀，也可能带 `-sonnet-4-5` 这类版本号。
  */
 const MODEL_ROUTES: ReadonlyArray<readonly [prefix: string, protocol: Protocol]> = [
-  // DeepSeek 输出逐字节复述不稳定，但它的 read 一旦带锚点前缀就会把前缀抄进 newText，
-  // 因此只开 L3 文本恢复，不给锚点。
-  // DeepSeek 实测（72 run Pilot）：B0 的 Pass@1 41.7% vs A 45.8%（-4.2pp），
-  // 容错层 L1/L3 一次都没触发，edit 失败率 0% vs 2.9%（仅 1 次差异）。
-  // 没有净收益，所以默认不启用任何恢复层，回到内置行为。
+  // DeepSeek 走原汁原味的 `replace`：本地 72 run Pilot 里锚点让它掉 4.2pp、token 多 15%，
+  // 而 L3/L1 恢复层一次都没被触发（`bench/recoveries.ts` 统计），因此恢复层也不开。
+  // 依据与实验局限见 `docs/ab-report.md`；想手工评估可 `PI_EDIT_PROTOCOL=hashline` 强开。
   ["deepseek", "replace"],
   ["kimi", "hashline"],
   ["claude", "hashline"],
