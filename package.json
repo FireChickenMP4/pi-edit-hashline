@@ -1,0 +1,59 @@
+{
+  "name": "pi-edit-hashline",
+  "version": "0.1.0",
+  "description": "Anchor-based read/edit protocol for Pi, with exact-match fallback and model-aware routing",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "edit",
+    "hashline",
+    "anchors",
+    "agent",
+    "coding-agent"
+  ],
+  "license": "MIT",
+  "author": "FireChickenMP4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FireChickenMP4/pi-edit-hashline.git"
+  },
+  "homepage": "https://github.com/FireChickenMP4/pi-edit-hashline#readme",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "files": [
+    "src/",
+    "docs/ab-report.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-lines=90 \"--test-coverage-include=src/**/*.ts\" --test-coverage-exclude=src/index.ts test/*.test.ts",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0",
+    "@types/node": "^26.6.11",
+    "typebox": "^1.4.8",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "diff": "8.0.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

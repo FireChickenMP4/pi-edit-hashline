@@ -1,0 +1,11 @@
+node_modules/
+*.log
+*.tgz
+coverage/
+.DS_Store
+
+# 内部流程文档与"本机专属"的题库不进仓库：
+# - docs/handoff-*.md 是执行用的内部交接（含本机绝对路径与流程约定）
+# - bench/tasks.json 里每题都带 repoPath 绝对路径与内部仓库名，换机器不可用
+docs/handoff-*.md
+bench/tasks.json
