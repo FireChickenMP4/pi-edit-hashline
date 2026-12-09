@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.4] - 2026-12-09
+
+### Changed
+
+- Package metadata: `description` now matches the repository About text, `bugs` points at the issue tracker, and `pi` / `typescript` join `keywords`
+
 ## [0.1.3] - 2026-12-09
 
 ### Note
